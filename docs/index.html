@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PodBattery: Check AirPods Battery on Windows 10 &amp; 11 (Free App)</title>
+<meta name="description" content="Free, open-source app to see your AirPods battery level on Windows. Shows left, right and case battery percentage in the system tray. One 30 KB file, no installer, works offline.">
+<link rel="canonical" href="https://hammad20120.github.io/PodBattery/">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="icon-256.png">
+<meta name="theme-color" content="#16161b">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PodBattery">
+<meta property="og:title" content="PodBattery: AirPods battery on Windows">
+<meta property="og:description" content="See your AirPods left, right and case battery in the Windows tray. Free, open source, 30 KB.">
+<meta property="og:url" content="https://hammad20120.github.io/PodBattery/">
+<meta property="og:image" content="https://hammad20120.github.io/PodBattery/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "PodBattery",
+  "description": "Free, open-source Windows tray app that shows AirPods battery levels for the left earbud, right earbud and charging case.",
+  "applicationCategory": "UtilitiesApplication",
+  "operatingSystem": "Windows 10, Windows 11",
+  "softwareVersion": "1.0.0",
+  "fileSize": "30KB",
+  "downloadUrl": "https://github.com/hammad20120/PodBattery/releases/latest/download/PodBattery.exe",
+  "url": "https://hammad20120.github.io/PodBattery/",
+  "image": "https://hammad20120.github.io/PodBattery/icon-256.png",
+  "screenshot": "https://hammad20120.github.io/PodBattery/screenshot.png",
+  "license": "https://opensource.org/licenses/MIT",
+  "isAccessibleForFree": true,
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "author": { "@type": "Person", "name": "Hammad Javed", "url": "https://github.com/hammad20120" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "How do I check my AirPods battery on Windows 11 or Windows 10?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Windows has no built-in way to see the left, right and case battery levels of AirPods. Download PodBattery, run it, and open your AirPods case near the PC. The battery percentage appears in the system tray within a few seconds." } },
+    { "@type": "Question", "name": "Does Windows show AirPods battery percentage?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Not properly. Windows Settings may show at most a single battery level while the AirPods are connected, never the separate earbud and case levels." } },
+    { "@type": "Question", "name": "Do my AirPods need to be connected to the PC?",
+      "acceptedAnswer": { "@type": "Answer", "text": "No. PodBattery reads the Bluetooth messages AirPods send out, so it works even when they are connected to your phone." } },
+    { "@type": "Question", "name": "Can I check AirPods battery without an iPhone?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes. PodBattery reads the battery directly from the AirPods over Bluetooth. You don't need an iPhone, a Mac or an Apple account." } },
+    { "@type": "Question", "name": "Is there a free alternative to MagicPods?",
+      "acceptedAnswer": { "@type": "Answer", "text": "For battery levels, yes. PodBattery is free and open source, with no ads, trial or subscription." } },
+    { "@type": "Question", "name": "Why doesn't it show the exact percentage?",
+      "acceptedAnswer": { "@type": "Answer", "text": "AirPods only share battery levels in 10% steps in their public Bluetooth messages. Exact levels are only available over Apple's private protocol, which Windows apps can't use." } },
+    { "@type": "Question", "name": "Is PodBattery safe?",
+      "acceptedAnswer": { "@type": "Answer", "text": "PodBattery is open source, so anyone can read every line. It has no network access, collects nothing, and only changes your system if you turn on Start with Windows." } }
+  ]
+}
+</script>
+
+<style>
+:root {
+  --bg: #f6f6f8;
+  --surface: #ffffff;
+  --text: #16161b;
+  --muted: #5c5c66;
+  --border: #e2e2e8;
+  --accent: #1f9d55;
+  --accent-text: #ffffff;
+  --accent-soft: #e3f5ea;
+  --code: #ececf1;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111115;
+    --surface: #1b1b21;
+    --text: #ececf1;
+    --muted: #a0a0ab;
+    --border: #2c2c35;
+    --accent: #3ccb74;
+    --accent-text: #0b0b0e;
+    --accent-soft: #17301f;
+    --code: #26262e;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111115; --surface: #1b1b21; --text: #ececf1; --muted: #a0a0ab;
+  --border: #2c2c35; --accent: #3ccb74; --accent-text: #0b0b0e; --accent-soft: #17301f; --code: #26262e;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+a { color: var(--accent); }
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
+header.top { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 650; font-size: 19px; color: var(--text); text-decoration: none; }
+.brand img { width: 32px; height: 32px; }
+nav a { color: var(--muted); text-decoration: none; margin-left: 18px; font-size: 15px; }
+nav a:hover { color: var(--text); }
+
+.hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: 40px; align-items: center; padding: 40px 0 56px; }
+h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.12; margin: 0 0 16px; letter-spacing: -0.02em; }
+.lead { font-size: 19px; color: var(--muted); margin: 0 0 26px; }
+.cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 10px;
+  font-weight: 600; text-decoration: none; font-size: 17px;
+}
+.btn.primary { background: var(--accent); color: var(--accent-text); }
+.btn.secondary { border: 1px solid var(--border); color: var(--text); background: var(--surface); }
+.meta { margin-top: 14px; font-size: 14px; color: var(--muted); }
+
+/* Popup mock, drawn like the real app */
+.popup {
+  width: 100%; max-width: 340px; margin: 0 auto; background: #1e1e22; color: #f2f2f2;
+  border-radius: 14px; padding: 18px 20px 20px; box-shadow: 0 18px 50px rgba(0,0,0,.28);
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+.popup .t { font-weight: 600; font-size: 17px; }
+.popup .s { font-size: 13px; color: #9a9aa3; margin-bottom: 14px; }
+.row { display: grid; grid-template-columns: 52px 1fr 64px; align-items: center; gap: 10px; margin-top: 12px; font-size: 15px; }
+.bar { height: 10px; border-radius: 5px; background: #35353d; overflow: hidden; }
+.bar i { display: block; height: 100%; border-radius: 5px; }
+.g { background: #46c86e; } .a { background: #e8a93a; }
+.tray { display: flex; justify-content: center; margin-top: 18px; gap: 10px; align-items: center; font-size: 14px; color: var(--muted); }
+.tray b {
+  width: 28px; height: 28px; border-radius: 50%; border: 3px solid #46c86e; display: inline-grid; place-items: center;
+  font-size: 13px; color: var(--text); background: var(--surface);
+}
+
+section { padding: 44px 0; border-top: 1px solid var(--border); }
+h2 { font-size: 28px; margin: 0 0 22px; letter-spacing: -0.01em; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; }
+.card h3 { margin: 0 0 6px; font-size: 17px; }
+.card p { margin: 0; color: var(--muted); font-size: 15px; }
+ol.steps { padding-left: 22px; margin: 0; }
+ol.steps li { margin-bottom: 8px; }
+.note { margin-top: 18px; padding: 14px 18px; border-radius: 10px; background: var(--accent-soft); font-size: 15px; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; font-size: 15px; }
+th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+th { font-weight: 600; }
+td.us { font-weight: 600; }
+details { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 18px; margin-bottom: 10px; }
+summary { font-weight: 600; cursor: pointer; }
+details p { margin: 10px 0 0; color: var(--muted); }
+code { background: var(--code); padding: 2px 6px; border-radius: 5px; font-size: 15px; }
+footer { border-top: 1px solid var(--border); padding: 28px 0 40px; font-size: 14px; color: var(--muted); }
+footer p { margin: 6px 0; }
+
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; gap: 32px; padding-top: 16px; }
+  .grid { grid-template-columns: 1fr; }
+  nav a.opt { display: none; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="./"><img src="favicon-32.png" alt="" width="32" height="32">PodBattery</a>
+    <nav>
+      <a class="opt" href="#how">How to use</a>
+      <a class="opt" href="#faq">FAQ</a>
+      <a href="https://github.com/hammad20120/PodBattery">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <h1>Check your AirPods battery on Windows</h1>
+        <p class="lead">PodBattery is a free app that shows your AirPods left, right and case battery level in the Windows system tray. It's one 30 KB file with no installer, and it works offline.</p>
+        <div class="cta">
+          <a class="btn primary" href="https://github.com/hammad20120/PodBattery/releases/latest/download/PodBattery.exe">Download for Windows</a>
+          <a class="btn secondary" href="https://github.com/hammad20120/PodBattery">View source</a>
+        </div>
+        <p class="meta">Windows 10 &amp; 11 · Free and open source (MIT) · No account or iPhone needed</p>
+      </div>
+      <div>
+        <div class="popup" role="img" aria-label="PodBattery panel showing AirPods Pro 2 battery: left 80%, right 70%, case 40% and charging">
+          <div class="t">AirPods Pro 2 (USB-C)</div>
+          <div class="s">Updated just now</div>
+          <div class="row"><span>Left</span><span class="bar"><i class="g" style="width:80%"></i></span><span>80%</span></div>
+          <div class="row"><span>Right</span><span class="bar"><i class="g" style="width:70%"></i></span><span>70%</span></div>
+          <div class="row"><span>Case</span><span class="bar"><i class="a" style="width:40%"></i></span><span>40% ⚡</span></div>
+        </div>
+        <div class="tray"><b>7</b> Tray icon shows your lowest earbud (7 = 70%)</div>
+      </div>
+    </div>
+
+    <section id="features">
+      <h2>Why PodBattery</h2>
+      <div class="grid">
+        <div class="card"><h3>Left, right and case</h3><p>See each earbud and the charging case, plus whether each one is charging.</p></div>
+        <div class="card"><h3>Battery in your tray</h3><p>The icon shows your lowest earbud's level, colored green, amber or red. Click it for details.</p></div>
+        <div class="card"><h3>Tiny and free</h3><p>One 30 KB exe. No installer, no ads, no subscription, no background services.</p></div>
+        <div class="card"><h3>Private</h3><p>Works completely offline. It has no network access and sends nothing anywhere.</p></div>
+        <div class="card"><h3>No pairing needed</h3><p>Works whether your AirPods are connected to your PC, your phone, or nothing at all.</p></div>
+        <div class="card"><h3>Open source</h3><p>MIT licensed. Read every line on GitHub, or build it yourself with one command.</p></div>
+      </div>
+    </section>
+
+    <section id="how">
+      <h2>How to check your AirPods battery on Windows</h2>
+      <ol class="steps">
+        <li><a href="https://github.com/hammad20120/PodBattery/releases/latest/download/PodBattery.exe">Download PodBattery.exe</a>.</li>
+        <li>Run it. The PodBattery icon appears in the system tray. Check the <code>^</code> overflow next to the clock.</li>
+        <li>Open your AirPods case near the PC, or take the AirPods out. The battery level appears within a few seconds.</li>
+        <li>Hover over the icon for a quick summary, or click it for the full battery panel.</li>
+        <li>Optional: right-click the icon and choose <strong>Start with Windows</strong>.</li>
+      </ol>
+      <p class="note"><strong>"Windows protected your PC" warning?</strong> PodBattery isn't code-signed, so SmartScreen may warn you the first time. Click <strong>More info</strong>, then <strong>Run anyway</strong>.</p>
+    </section>
+
+    <section id="models">
+      <h2>Supported AirPods</h2>
+      <div class="table-wrap">
+        <table>
+          <tr><th>Model</th><th>Battery shown</th></tr>
+          <tr><td>AirPods (1st, 2nd and 3rd generation)</td><td>Left, right, case</td></tr>
+          <tr><td>AirPods 4 and AirPods 4 (ANC)</td><td>Left, right, case</td></tr>
+          <tr><td>AirPods Pro, AirPods Pro 2 (Lightning and USB-C), AirPods Pro 3</td><td>Left, right, case</td></tr>
+          <tr><td>AirPods Max and AirPods Max (USB-C)</td><td>Headphone battery</td></tr>
+        </table>
+      </div>
+    </section>
+
+    <section id="compare">
+      <h2>PodBattery vs other AirPods apps for Windows</h2>
+      <div class="table-wrap">
+        <table>
+          <tr><th></th><th>PodBattery</th><th>MagicPods</th><th>AirPodsDesktop</th></tr>
+          <tr><td>Price</td><td class="us">Free</td><td>Paid</td><td>Free</td></tr>
+          <tr><td>Open source</td><td class="us">Yes (MIT)</td><td>No</td><td>Yes (GPL-3.0)</td></tr>
+          <tr><td>Size / install</td><td class="us">30 KB, no installer</td><td>Microsoft Store app</td><td>Full app with installer</td></tr>
+          <tr><td>Left, right and case battery</td><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+          <tr><td>Extras (in-ear detection, animations)</td><td>No</td><td>Yes</td><td>Some</td></tr>
+        </table>
+      </div>
+      <p>PodBattery does one thing: show your AirPods battery on Windows, as lightly as possible. If you want a free MagicPods alternative just for battery levels, PodBattery is it.</p>
+    </section>
+
+    <section id="faq">
+      <h2>FAQ</h2>
+      <details><summary>How do I check my AirPods battery on Windows 11 or Windows 10?</summary><p>Windows has no built-in way to see the left, right and case battery levels of AirPods. Download PodBattery, run it, and open your AirPods case near the PC. The battery percentage appears in the system tray within a few seconds.</p></details>
+      <details><summary>Does Windows show AirPods battery percentage?</summary><p>Not properly. Windows Settings may show at most a single battery level while the AirPods are connected, never the separate earbud and case levels.</p></details>
+      <details><summary>Do my AirPods need to be connected to the PC?</summary><p>No. PodBattery reads the Bluetooth messages AirPods send out, so it works even when they are connected to your phone.</p></details>
+      <details><summary>Can I check AirPods battery without an iPhone?</summary><p>Yes. PodBattery reads the battery directly from the AirPods over Bluetooth. You don't need an iPhone, a Mac or an Apple account.</p></details>
+      <details><summary>Is there a free alternative to MagicPods?</summary><p>For battery levels, yes. PodBattery is free and open source, with no ads, trial or subscription.</p></details>
+      <details><summary>Why doesn't it show the exact percentage?</summary><p>AirPods only share battery levels in 10% steps in their public Bluetooth messages. Exact levels are only available over Apple's private protocol, which Windows apps can't use.</p></details>
+      <details><summary>Why isn't anything showing?</summary><p>AirPods don't send battery messages while they're closed in the case. Open the lid or take an earbud out, and make sure Bluetooth is on.</p></details>
+      <details><summary>Is PodBattery safe?</summary><p>PodBattery is open source, so anyone can read every line. It has no network access, collects nothing, and only changes your system if you turn on Start with Windows.</p></details>
+    </section>
+  </main>
+
+  <footer>
+    <p><a href="https://github.com/hammad20120/PodBattery">PodBattery on GitHub</a> · <a href="https://github.com/hammad20120/PodBattery/blob/main/LICENSE">MIT license</a> · Made by <a href="https://github.com/hammad20120">Hammad Javed</a></p>
+    <p>PodBattery is an independent project and is not affiliated with, endorsed by or sponsored by Apple Inc. AirPods, AirPods Pro and AirPods Max are trademarks of Apple Inc.</p>
+  </footer>
+</div>
+</body>
+</html>

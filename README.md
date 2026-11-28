@@ -6,7 +6,7 @@
 
 Windows 10 and Windows 11 don't show AirPods battery levels the way an iPhone or Mac does. PodBattery adds that missing AirPods battery indicator to Windows.
 
-**[⬇ Download PodBattery for Windows](../../releases/latest)**
+**[⬇ Download PodBattery for Windows](../../releases/latest)** · [Website](https://hammad20120.github.io/PodBattery/)
 
 ## Features
 
